@@ -5,7 +5,7 @@ export const HISTORY_URL = `${RATES_URL}&sheet=History`;
 export const PAST_DAYS_URL = "/history.json";
 
 export const LINE_URL = "https://line.me/ti/p/Yhj7EcNnUX";
-export const MESSENGER_URL = "";
+export const MESSENGER_URL = "https://m.me/yan.yan.chan.38004";
 
 export const ZONE = "Asia/Bangkok";
 
