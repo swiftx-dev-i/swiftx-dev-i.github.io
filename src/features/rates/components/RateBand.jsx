@@ -1,5 +1,5 @@
-import RateTile from "./RateTile.jsx";
-import UpdatedButton from "./UpdatedButton.jsx";
+import RateTile from "@/features/rates/components/RateTile.jsx";
+import UpdatedButton from "@/features/rates/components/UpdatedButton.jsx";
 
 export default function RateBand({ rates, changes, waiting }) {
   const { current } = rates;

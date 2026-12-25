@@ -1,10 +1,11 @@
 import { memo } from "react";
-import Shimmer from "./Shimmer.jsx";
-import StatBox from "./StatBox.jsx";
-import Tabs from "./Tabs.jsx";
-import { RANGES, SERIES } from "../config.js";
-import { useChart } from "../hooks/useChart.js";
-import { sayChange, sayRate } from "../lib/format.js";
+import Shimmer from "@/shared/ui/Shimmer.jsx";
+import StatBox from "@/shared/ui/StatBox.jsx";
+import Tabs from "@/shared/ui/Tabs.jsx";
+import { RANGES, SERIES } from "@/features/rates/constants.js";
+import { useChartLoaded } from "@/features/rates/hooks/useChartLoaded.js";
+import { LoadedChart } from "@/features/rates/utils/chartLoader.js";
+import { sayChange, sayRate } from "@/features/rates/utils/format.js";
 
 const SERIES_TABS = SERIES.map((series) => ({ value: series.key, label: series.name }));
 const SHORT_RANGES = RANGES.map((range) => ({ value: range.days, label: range.short }));
@@ -16,12 +17,11 @@ function describe(seriesName, days, stats) {
 }
 
 function ChartSlot({ points, seriesKey, description, waiting }) {
-  const RateChart = useChart();
-  const showChart = RateChart && !waiting;
+  const chartLoaded = useChartLoaded();
   return (
     <div className="mt-4 h-44 w-full sm:h-52 lg:h-72">
-      {showChart ? (
-        <RateChart points={points} seriesKey={seriesKey} description={description} />
+      {chartLoaded && !waiting ? (
+        <LoadedChart points={points} seriesKey={seriesKey} description={description} />
       ) : (
         <Shimmer className="h-full w-full rounded-xl" />
       )}

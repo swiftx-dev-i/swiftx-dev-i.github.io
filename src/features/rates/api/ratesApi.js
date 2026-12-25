@@ -1,4 +1,4 @@
-import { RATES_URL, HISTORY_URL, PAST_DAYS_URL } from "../config.js";
+import { RATES_URL, HISTORY_URL, PAST_DAYS_URL } from "@/features/rates/constants.js";
 
 function parseCsv(text) {
   return text

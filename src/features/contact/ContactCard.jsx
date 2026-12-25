@@ -1,5 +1,6 @@
+import { memo } from "react";
 import { IconBrandLine, IconBrandMessenger } from "@tabler/icons-react";
-import { LINE_URL, MESSENGER_URL } from "../config.js";
+import { LINE_URL, MESSENGER_URL } from "@/config/site.js";
 
 const LINKS = [
   { url: LINE_URL, label: "LINE", Icon: IconBrandLine, color: "text-[#06a04a]" },
@@ -20,7 +21,7 @@ function ContactButton({ url, label, Icon, color }) {
   );
 }
 
-export default function ContactCard() {
+function ContactCard() {
   const links = LINKS.filter((link) => link.url);
   if (links.length === 0) return null;
   return (
@@ -37,3 +38,5 @@ export default function ContactCard() {
     </section>
   );
 }
+
+export default memo(ContactCard);

@@ -1,4 +1,4 @@
-import Shimmer from "./Shimmer.jsx";
+import Shimmer from "@/shared/ui/Shimmer.jsx";
 
 export default function StatBox({ label, value, waiting, className = "" }) {
   return (

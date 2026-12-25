@@ -1,7 +1,7 @@
 import { memo } from "react";
-import StatBox from "./StatBox.jsx";
-import { RANGES, SERIES } from "../config.js";
-import { sayChange, sayRate } from "../lib/format.js";
+import StatBox from "@/shared/ui/StatBox.jsx";
+import { RANGES, SERIES } from "@/features/rates/constants.js";
+import { sayChange, sayRate } from "@/features/rates/utils/format.js";
 
 function SummaryCard({ stats, seriesKey, days, waiting }) {
   const series = SERIES.find((item) => item.key === seriesKey);

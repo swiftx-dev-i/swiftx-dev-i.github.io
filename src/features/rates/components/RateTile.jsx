@@ -1,7 +1,7 @@
 import { memo } from "react";
-import ChangeBadge from "./ChangeBadge.jsx";
-import Shimmer from "./Shimmer.jsx";
-import { perBaht, sayRate } from "../lib/format.js";
+import ChangeBadge from "@/features/rates/components/ChangeBadge.jsx";
+import Shimmer from "@/shared/ui/Shimmer.jsx";
+import { perBaht, sayRate } from "@/features/rates/utils/format.js";
 
 function RateNumber({ rate, waiting }) {
   if (waiting) return <Shimmer onDark className="h-[34px] w-24 sm:h-10 sm:w-28 lg:h-12 lg:w-32" />;

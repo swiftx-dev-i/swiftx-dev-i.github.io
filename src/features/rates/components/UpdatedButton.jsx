@@ -1,11 +1,11 @@
 import { memo } from "react";
 import { IconRefresh } from "@tabler/icons-react";
-import { sayTime, sayWhen } from "../lib/format.js";
+import { sayTime, sayWhen } from "@/features/rates/utils/format.js";
 
 function updatedText(current, checkedAt, failed) {
   if (failed && !current) return "Couldn't load";
-  if (current?.at) return sayWhen(current.at);
-  if (checkedAt) return sayWhen(checkedAt);
+  if (current?.at) return `Updated ${sayWhen(current.at)}`;
+  if (checkedAt) return `Updated ${sayWhen(checkedAt)}`;
   return "Loading…";
 }
 
@@ -25,7 +25,7 @@ function UpdatedButton({ current, checkedAt, loading, failed, onReload }) {
     >
       <span className={failed ? "text-red-300" : "text-mint"} aria-hidden="true">●</span>
       <span className="sm:hidden">{shortText(current, checkedAt, failed)}</span>
-      <span className="hidden sm:inline">Updated {updatedText(current, checkedAt, failed)}</span>
+      <span className="hidden sm:inline">{updatedText(current, checkedAt, failed)}</span>
       <IconRefresh size={18} className={`text-mint-soft ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
     </button>
   );

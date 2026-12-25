@@ -1,29 +1,10 @@
-import { memo, useMemo, useState } from "react";
-import ContactCard from "./components/ContactCard.jsx";
-import HistoryCard from "./components/HistoryCard.jsx";
-import RateBand from "./components/RateBand.jsx";
-import SummaryCard from "./components/SummaryCard.jsx";
-import { useRates } from "./hooks/useRates.js";
-import { changeSinceYesterday, dailyPoints, summary } from "./lib/days.js";
-
-const Contacts = memo(ContactCard);
-
-function useChanges(history, current) {
-  return useMemo(
-    () => ({
-      k2b: changeSinceYesterday(history, current, "k2b"),
-      b2k: changeSinceYesterday(history, current, "b2k"),
-    }),
-    [history, current],
-  );
-}
-
-function useSeries(history, current, seriesKey, days) {
-  return useMemo(() => {
-    const points = dailyPoints(history, current, seriesKey, days);
-    return { points, stats: summary(points) };
-  }, [history, current, seriesKey, days]);
-}
+import { useState } from "react";
+import ContactCard from "@/features/contact/ContactCard.jsx";
+import HistoryCard from "@/features/rates/components/HistoryCard.jsx";
+import RateBand from "@/features/rates/components/RateBand.jsx";
+import SummaryCard from "@/features/rates/components/SummaryCard.jsx";
+import { useChanges, useSeries } from "@/features/rates/hooks/useRateStats.js";
+import { useRates } from "@/features/rates/hooks/useRates.js";
 
 export default function App() {
   const rates = useRates();
@@ -53,7 +34,7 @@ export default function App() {
             <div className="hidden lg:block">
               <SummaryCard stats={stats} seriesKey={seriesKey} days={days} waiting={waiting} />
             </div>
-            <Contacts />
+            <ContactCard />
           </div>
         </div>
       </main>

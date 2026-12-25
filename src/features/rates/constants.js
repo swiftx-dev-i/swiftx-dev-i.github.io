@@ -1,11 +1,8 @@
-const SHEET_ID = "1DnzJQyU4wJrILwtzl7dbaE8QhuV_bA49E-ev4EC9OFA";
+import { SHEET_ID } from "@/config/site.js";
 
 export const RATES_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`;
 export const HISTORY_URL = `${RATES_URL}&sheet=History`;
 export const PAST_DAYS_URL = "/history.json";
-
-export const LINE_URL = "https://line.me/ti/p/Yhj7EcNnUX";
-export const MESSENGER_URL = "https://m.me/yan.yan.chan.38004";
 
 export const ZONE = "Asia/Bangkok";
 

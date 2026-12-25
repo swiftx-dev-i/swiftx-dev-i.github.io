@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { useDarkMode } from "../hooks/useDarkMode.js";
-import { sayRate } from "../lib/format.js";
+import { useDarkMode } from "@/shared/hooks/useDarkMode.js";
+import { sayRate } from "@/features/rates/utils/format.js";
 
 function chartColors(seriesKey, dark) {
   const line = seriesKey === "k2b" ? (dark ? "#5dcaa5" : "#0b7a5a") : dark ? "#85b7eb" : "#185fa5";

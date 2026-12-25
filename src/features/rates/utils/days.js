@@ -1,4 +1,4 @@
-import { ZONE } from "../config.js";
+import { ZONE } from "@/features/rates/constants.js";
 
 const DAY = 24 * 60 * 60 * 1000;
 

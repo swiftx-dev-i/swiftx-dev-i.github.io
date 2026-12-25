@@ -1,4 +1,4 @@
-import { isToday } from "./days.js";
+import { isToday } from "@/features/rates/utils/days.js";
 
 export function sayRate(value) {
   if (value == null) return "–";
