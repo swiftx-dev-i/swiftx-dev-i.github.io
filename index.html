@@ -195,16 +195,30 @@ async function loadCurrent() {
   current = { k2b, b2k, at: at > 0 ? at : null };
 }
 
-async function loadHistory() {
+async function loadPastDays() {
+  try {
+    const response = await fetch("history.json", { cache: "no-cache" });
+    const days = await response.json();
+    return days.map(day => ({ at: Date.parse(day.at), k2b: toRate(day.k2b), b2k: toRate(day.b2k) }));
+  } catch (e) {
+    return [];
+  }
+}
+
+async function loadSheetHistory() {
   try {
     const rows = await getCsv(HISTORY);
-    history = rows
-      .map(row => ({ at: Date.parse(row[0] || ""), k2b: toRate(row[1]), b2k: toRate(row[2]) }))
-      .filter(entry => entry.at > 0 && (entry.k2b || entry.b2k))
-      .sort((a, b) => a.at - b.at);
+    return rows.map(row => ({ at: Date.parse(row[0] || ""), k2b: toRate(row[1]), b2k: toRate(row[2]) }));
   } catch (e) {
-    history = [];
+    return [];
   }
+}
+
+async function loadHistory() {
+  const [past, sheet] = await Promise.all([loadPastDays(), loadSheetHistory()]);
+  history = [...past, ...sheet]
+    .filter(entry => entry.at > 0 && (entry.k2b || entry.b2k))
+    .sort((a, b) => a.at - b.at);
 }
 
 function rateBefore(key, ms) {
