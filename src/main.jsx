@@ -4,9 +4,19 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "./index.css";
 import App from "./App.jsx";
+import { readCache } from "./lib/cache.js";
+import { chartReady } from "./lib/chartFile.js";
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+function showPage() {
+  createRoot(document.getElementById("root")).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}
+
+if (readCache()) {
+  chartReady.then(showPage);
+} else {
+  showPage();
+}

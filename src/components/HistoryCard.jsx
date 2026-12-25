@@ -1,12 +1,10 @@
-import { lazy, memo, Suspense } from "react";
+import { memo } from "react";
 import Shimmer from "./Shimmer.jsx";
 import StatBox from "./StatBox.jsx";
 import Tabs from "./Tabs.jsx";
 import { RANGES, SERIES } from "../config.js";
+import { useChart } from "../hooks/useChart.js";
 import { sayChange, sayRate } from "../lib/format.js";
-
-const chartFile = import("./RateChart.jsx");
-const RateChart = lazy(() => chartFile);
 
 const SERIES_TABS = SERIES.map((series) => ({ value: series.key, label: series.name }));
 const SHORT_RANGES = RANGES.map((range) => ({ value: range.days, label: range.short }));
@@ -18,15 +16,14 @@ function describe(seriesName, days, stats) {
 }
 
 function ChartSlot({ points, seriesKey, description, waiting }) {
-  const placeholder = <Shimmer className="h-full w-full rounded-xl" />;
+  const RateChart = useChart();
+  const showChart = RateChart && !waiting;
   return (
     <div className="mt-4 h-44 w-full sm:h-52 lg:h-72">
-      {waiting ? (
-        placeholder
+      {showChart ? (
+        <RateChart points={points} seriesKey={seriesKey} description={description} />
       ) : (
-        <Suspense fallback={placeholder}>
-          <RateChart points={points} seriesKey={seriesKey} description={description} />
-        </Suspense>
+        <Shimmer className="h-full w-full rounded-xl" />
       )}
     </div>
   );
