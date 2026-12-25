@@ -1,20 +1,21 @@
+import { memo } from "react";
 import { IconRefresh } from "@tabler/icons-react";
 import { sayTime, sayWhen } from "../lib/format.js";
 
 function updatedText(current, checkedAt, failed) {
-  if (failed) return "Couldn't load";
+  if (failed && !current) return "Couldn't load";
   if (current?.at) return sayWhen(current.at);
   if (checkedAt) return sayWhen(checkedAt);
   return "Loading…";
 }
 
 function shortText(current, checkedAt, failed) {
-  if (failed) return "Offline";
+  if (failed && !current) return "Offline";
   const at = current?.at ?? checkedAt;
   return at ? sayTime(at) : "…";
 }
 
-export default function UpdatedButton({ current, checkedAt, loading, failed, onReload }) {
+function UpdatedButton({ current, checkedAt, loading, failed, onReload }) {
   return (
     <button
       type="button"
@@ -29,3 +30,5 @@ export default function UpdatedButton({ current, checkedAt, loading, failed, onR
     </button>
   );
 }
+
+export default memo(UpdatedButton);

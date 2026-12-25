@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useDarkMode } from "../hooks/useDarkMode.js";
 import { sayRate } from "../lib/format.js";
@@ -36,7 +37,7 @@ function niceTicks(rates) {
   return ticks;
 }
 
-export default function RateChart({ points, seriesKey, description }) {
+function RateChart({ points, seriesKey, description }) {
   const dark = useDarkMode();
   const colors = chartColors(seriesKey, dark);
   const rates = points.map((point) => point.rate).filter((rate) => rate != null);
@@ -45,7 +46,7 @@ export default function RateChart({ points, seriesKey, description }) {
   const fillId = `fill-${seriesKey}`;
 
   return (
-    <div role="img" aria-label={description} className="h-44 w-full sm:h-52 lg:h-72">
+    <div role="img" aria-label={description} className="h-full w-full">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={points} margin={{ top: 10, right: 0, bottom: 0, left: 0 }}>
           <defs>
@@ -91,3 +92,5 @@ export default function RateChart({ points, seriesKey, description }) {
     </div>
   );
 }
+
+export default memo(RateChart);
