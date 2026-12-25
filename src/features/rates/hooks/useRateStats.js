@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { changeSinceYesterday, dailyPoints, summary } from "@/features/rates/utils/days.js";
+import { dailyCandles } from "@/features/rates/utils/candles.js";
+import { changeSinceYesterday, summary } from "@/features/rates/utils/stats.js";
 
 export function useChanges(history, current) {
   return useMemo(
@@ -11,9 +12,10 @@ export function useChanges(history, current) {
   );
 }
 
-export function useSeries(history, current, seriesKey, days) {
-  return useMemo(() => {
-    const points = dailyPoints(history, current, seriesKey, days);
-    return { points, stats: summary(points) };
-  }, [history, current, seriesKey, days]);
+export function useCandles(history, current, seriesKey) {
+  return useMemo(() => dailyCandles(history, current, seriesKey), [history, current, seriesKey]);
+}
+
+export function useSummary(candles, days) {
+  return useMemo(() => summary(candles.slice(-days)), [candles, days]);
 }

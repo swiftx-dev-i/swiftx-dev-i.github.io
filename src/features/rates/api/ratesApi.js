@@ -36,22 +36,15 @@ export async function loadCurrent() {
 }
 
 async function loadPastDays() {
-  try {
-    const response = await fetch(PAST_DAYS_URL, { cache: "no-cache" });
-    const days = await response.json();
-    return days.map((day) => toEntry(day.at, day.k2b, day.b2k));
-  } catch {
-    return [];
-  }
+  const response = await fetch(PAST_DAYS_URL, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const days = await response.json();
+  return days.map((day) => toEntry(day.at, day.k2b, day.b2k));
 }
 
 async function loadSheetHistory() {
-  try {
-    const rows = await getCsv(HISTORY_URL);
-    return rows.map((row) => toEntry(row[0], row[1], row[2]));
-  } catch {
-    return [];
-  }
+  const rows = await getCsv(HISTORY_URL);
+  return rows.map((row) => toEntry(row[0], row[1], row[2]));
 }
 
 export async function loadHistory() {

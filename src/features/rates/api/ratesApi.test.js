@@ -42,4 +42,9 @@ describe("loadHistory", () => {
     vi.stubGlobal("fetch", async (url) => (url.startsWith("/history.json") ? answer(url) : { ok: true, text: async () => RATES }));
     expect(await loadHistory()).toHaveLength(1);
   });
+
+  it("fails when the past days do not load, so a part is never shown as the whole", async () => {
+    vi.stubGlobal("fetch", async (url) => (url.startsWith("/history.json") ? { ok: false, status: 503 } : answer(url)));
+    await expect(loadHistory()).rejects.toThrow("HTTP 503");
+  });
 });

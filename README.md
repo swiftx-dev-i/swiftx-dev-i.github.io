@@ -21,6 +21,12 @@ Live at https://swiftx-dev-i.github.io
 
 The last loaded rates are kept in the browser, so a repeat visit shows them at once.
 
+## Chart
+
+Drawn with [Lightweight Charts](https://github.com/tradingview/lightweight-charts) by TradingView (Apache 2.0). Its licence asks for a TradingView credit, so keep the small logo on the chart.
+
+Each candle is one Bangkok day. It opens at the last rate of the day before and closes at the last rate of that day. High and low come from every change saved in the `History` tab.
+
 ## Folders
 
 ```
@@ -33,7 +39,7 @@ src/
       api/            loads data from the sheet
       components/     what you see
       hooks/          React state
-      utils/          plain functions: dates, text, cache
+      utils/          plain functions: candles, dates, text, cache, chart colours
       constants.js    currency pairs, ranges, time zone
     contact/          LINE and Messenger buttons
   shared/             small parts that any feature can use

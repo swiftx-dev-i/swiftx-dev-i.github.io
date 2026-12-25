@@ -2,7 +2,7 @@ import { isToday } from "@/features/rates/utils/days.js";
 
 export function sayRate(value) {
   if (value == null) return "–";
-  return Number.isInteger(value) ? String(value) : value.toFixed(1);
+  return String(Math.round(value * 10) / 10);
 }
 
 export function perBaht(value) {

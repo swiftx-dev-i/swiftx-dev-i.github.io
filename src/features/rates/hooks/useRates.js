@@ -5,9 +5,17 @@ import { readCache, writeCache } from "@/features/rates/utils/cache.js";
 const EMPTY = { current: null, history: [], checkedAt: null };
 let pending = null;
 
+async function loadHistoryOrKeepSaved() {
+  try {
+    return await loadHistory();
+  } catch {
+    return readCache()?.history ?? [];
+  }
+}
+
 async function requestRates() {
   try {
-    const [current, history] = await Promise.all([loadCurrent(), loadHistory()]);
+    const [current, history] = await Promise.all([loadCurrent(), loadHistoryOrKeepSaved()]);
     return { current, history, checkedAt: Date.now() };
   } catch {
     return null;

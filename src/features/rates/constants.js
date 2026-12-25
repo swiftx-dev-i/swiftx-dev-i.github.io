@@ -15,3 +15,10 @@ export const RANGES = [
   { days: 7, name: "7 days", short: "7D" },
   { days: 30, name: "1 month", short: "1M" },
 ];
+
+export const CHART_STYLES = [
+  { key: "candles", name: "Candles" },
+  { key: "line", name: "Line" },
+];
+
+export const AVERAGE_DAYS = 7;
