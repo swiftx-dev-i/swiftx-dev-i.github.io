@@ -1,0 +1,19 @@
+import StatBox from "./StatBox.jsx";
+import { RANGES, SERIES } from "../config.js";
+import { sayChange, sayRate } from "../lib/format.js";
+
+export default function SummaryCard({ stats, seriesKey, days }) {
+  const series = SERIES.find((item) => item.key === seriesKey);
+  const range = RANGES.find((item) => item.days === days);
+  return (
+    <section className="rounded-3xl border border-black/5 bg-white p-5 dark:border-white/5 dark:bg-night-card lg:p-6">
+      <h2 className="font-display text-lg font-medium">{series.name} · {range.name}</h2>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <StatBox label="High" value={sayRate(stats?.high)} />
+        <StatBox label="Low" value={sayRate(stats?.low)} />
+        <StatBox label="Average" value={sayRate(stats?.average)} />
+        <StatBox label="Change" value={sayChange(stats?.change)} />
+      </div>
+    </section>
+  );
+}
