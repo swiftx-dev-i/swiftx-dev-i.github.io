@@ -11,8 +11,6 @@ function ContactButton({ url, label, Icon, color }) {
   return (
     <a
       href={url}
-      target="_blank"
-      rel="noopener noreferrer"
       className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-black/15 bg-white text-sm font-medium transition hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-brand dark:border-white/15 dark:bg-night-card dark:hover:bg-white/5"
     >
       <Icon size={20} className={color} aria-hidden="true" />
